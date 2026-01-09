@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Association of Idlers | Official Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime&family=Playfair+Display:ital,wght@1,600&family=Lora:ital@0;1&display=swap');
+
+        :root {
+            --bg-color: #F9F7F2; /* Creamy off-white */
+            --brand-gold: #C5A059;
+            --brand-dark: #2C3E50;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--brand-dark);
+            font-family: 'Lora', serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .mono-font {
+            font-family: 'Courier Prime', monospace;
+        }
+
+        /* Smooth scrolling for the lazy */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 2s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .wobbly-btn:hover {
+            animation: wobble 2s ease-in-out infinite;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-1deg); }
+            75% { transform: rotate(1deg); }
+        }
+
+        /* Fake Loading Bar */
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--brand-dark);
+            width: 0%;
+            z-index: 9999;
+            animation: fakeLoad 5s forwards;
+        }
+
+        @keyframes fakeLoad {
+            0% { width: 0%; }
+            50% { width: 60%; }
+            80% { width: 80%; }
+            99% { width: 99%; } 
+            100% { width: 99%; } /* Stalls at 99% forever */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- The Loading Bar that never finishes -->
+    <div class="loading-bar"></div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#F9F7F2]/95 backdrop-blur-sm border-b border-gray-200 py-4">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl">🐢</span>
+                <span class="text-xl font-bold tracking-widest brand-font">I.A.I.</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-wider text-gray-500">
+                <a href="#excuses" class="hover:text-black transition">Tools</a>
+                <a href="#security" class="hover:text-black transition">Verify</a>
+                <a href="#join" class="text-black font-bold border-b-2 border-black">Join Eventually</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[80vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image (Sloth) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541781777631-fa95375ed299?auto=format&fit=crop&w=1600&q=80" 
+                 class="w-full h-full object-cover opacity-80" 
+                 alt="Our Mascot, the Sloth">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#F9F7F2] via-white/20 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-3xl px-6 mt-20 fade-in">
+            <p class="text-sm md:text-base font-bold tracking-[0.3em] uppercase mb-4 text-gray-800 bg-white/60 inline-block px-4 py-2 rounded">Est. 2026</p>
+            <h1 class="text-5xl md:text-7xl font-bold italic text-gray-900 mb-6 leading-tight drop-shadow-sm">
+                International Association of <br> <span class="text-[#8B4513]">Idlers</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-800 italic mb-10 font-light bg-white/40 p-2 rounded backdrop-blur-sm">
+                "We would have a catchy slogan,<br>but we decided to take a nap instead."
+            </p>
+            <a href="#join" class="inline-block bg-[#2C3E50] text-white px-8 py-4 text-lg font-bold rounded shadow-xl hover:bg-black transition transform hover:-translate-y-1">
+                Apply for Membership 💤
+            </a>
+        </div>
+    </header>
+
+    <!-- NEW: Excuse Generator Section -->
+    <section id="excuses" class="py-20 bg-white border-b border-gray-200">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-2 italic">Instant Excuse Generator</h2>
+            <p class="text-gray-500 mb-8">Need to cancel plans? Let us do the thinking for you.</p>
+            
+            <div class="bg-[#F9F7F2] p-10 rounded-lg border-2 border-dashed border-[#C5A059] relative shadow-lg">
+                 <div class="text-4xl text-[#C5A059] mb-4">❝</div>
+                 <p id="excuse-display" class="text-2xl font-mono text-gray-800 min-h-[4rem] flex items-center justify-center leading-relaxed">
+                     "I would love to come, but I’m currently observing a moment of silence for my lost motivation."
+                 </p>
+                 <div class="text-4xl text-[#C5A059] mt-4 text-right">❞</div>
+                 
+                 <button onclick="generateExcuse()" class="mt-8 px-8 py-3 bg-[#C5A059] text-white font-bold rounded hover:bg-[#b08d4e] transition shadow-[4px_4px_0px_0px_rgba(44,62,80,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+                     Generate New Excuse
+                 </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-12 italic">Our Core Values</h2>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="p-6 border border-gray-200 bg-white shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-4">🛑</div>
+                    <h3 class="text-xl font-bold mb-2">Zero Effort</h3>
+                    <p class="text-gray-600">We believe that if something is worth doing, it's worth getting someone else to do it.</p>
+                </div>
+                <div class="p-6 border border-gray-200 bg-white shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-4">📅</div>
+                    <h3 class="text-xl font-bold mb-2">Flexible Deadlines</h3>
+                    <p class="text-gray-600">"ASAP" is offensive language here. We prefer "Whenever" or "Maybe later."</p>
+                </div>
+                <div class="p-6 border border-gray-200 bg-white shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-4">☕</div>
+                    <h3 class="text-xl font-bold mb-2">Professional Loitering</h3>
+                    <p class="text-gray-600">We have turned "looking busy while doing nothing" into a highly respected art form.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Testimonials Section -->
+    <section class="py-16 px-6 bg-[#F9F7F2] border-t border-gray-200">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 italic">What People Are Mumbling</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 shadow-sm border-l-4 border-[#C5A059] relative">
+                    <p class="text-lg text-gray-600 mb-4 font-serif italic">"This organization changed my life. I used to be productive, but now I just..."</p>
+                    <p class="font-bold text-gray-800 text-sm mt-4">— Sarah, <span class="text-xs text-gray-500 uppercase">Member since... forgot</span></p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 shadow-sm border-l-4 border-[#2C3E50] relative">
+                    <p class="text-lg text-gray-600 mb-4 font-serif italic">"I was going to write a full 5-star review explaining how great this is, but honestly, typing is way too much wor"</p>
+                    <p class="font-bold text-gray-800 text-sm mt-4">— Mike, <span class="text-xs text-gray-500 uppercase">Professional Napper</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Vella Verification Section -->
+    <section id="security" class="py-20 bg-[#2C3E50] text-[#F9F7F2] text-center relative overflow-hidden">
+        <div class="max-w-2xl mx-auto px-6 relative z-10">
+            <div class="inline-block bg-red-500 text-white text-xs font-bold px-2 py-1 mb-4 rounded">SECURITY CHECK</div>
+            <h2 class="text-3xl font-bold mb-4">Are You Lazy Enough?</h2>
+            <p class="mb-8 opacity-80 font-mono text-sm">Most sites ask you to click traffic lights. We ask you to do NOTHING.</p>
+            
+            <div id="lazy-zone" class="bg-white/5 p-8 rounded-lg border-2 border-dashed border-white/20 cursor-crosshair transition-all duration-300 hover:bg-white/10 group">
+                <div class="mb-4 text-4xl">🖱️</div>
+                <h3 class="text-xl font-bold mb-2">The "Do Nothing" Challenge</h3>
+                <p id="zone-text" class="text-sm mb-6 text-gray-300">Keep your mouse inside this box and <br><span class="text-white font-bold underline">DO NOT MOVE</span> for 5 seconds.</p>
+                
+                <!-- Progress Bar Container -->
+                <div class="w-full max-w-xs mx-auto bg-gray-700 h-4 rounded-full overflow-hidden relative">
+                    <div id="progress-bar" class="h-full bg-[#C5A059] w-0 transition-all duration-75 ease-linear"></div>
+                </div>
+                
+                <p id="zone-status" class="mt-4 font-mono text-[#C5A059] h-6 text-sm font-bold">Waiting for inactivity...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Application Form Section -->
+    <section id="join" class="py-24 bg-[#EFECE6]">
+        <div class="max-w-2xl mx-auto px-6">
+            
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-4">Join the Movement (Slowly)</h2>
+                <p class="text-gray-600 italic">Warning: Filling out this form constitutes "work." Proceed with caution.</p>
+            </div>
+
+            <!-- The Paper Form Container -->
+            <div class="bg-white p-8 md:p-12 border-4 border-double border-gray-300 shadow-2xl relative">
+                <!-- Stamp -->
+                <div class="absolute -top-6 -right-6 w-24 h-24 bg-red-800 rounded-full flex items-center justify-center text-white font-bold text-xs border-4 border-white transform rotate-12 shadow-lg z-10 opacity-90">
+                    OFFICIAL<br>IDLER
+                </div>
+
+                <!-- Form Content -->
+                <div id="main-form" class="space-y-6">
+                    <div>
+                        <label class="block font-bold mb-2 text-sm uppercase tracking-wider text-gray-500">Full Name</label>
+                        <input type="text" id="name" 
+                            class="w-full p-4 border border-gray-300 bg-gray-50 mono-font focus:border-black focus:ring-0 outline-none transition"
+                            placeholder="Type here (if you must)..." autocomplete="off">
+                    </div>
+
+                    <div>
+                        <label class="block font-bold mb-2 text-sm uppercase tracking-wider text-gray-500">Current Vella Rank</label>
+                        <div class="relative">
+                            <select id="rank" class="w-full p-4 border border-gray-300 bg-gray-50 mono-font appearance-none outline-none cursor-pointer">
+                                <option value="">-- Select Status --</option>
+                                <option value="Novice Napper">Novice Napper</option>
+                                <option value="Couch Commander">Couch Commander</option>
+                                <option value="Professional Time Waster">Professional Time Waster</option>
+                                <option value="Chair-man of the Bored">Chair-man of the Bored</option>
+                            </select>
+                            <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none text-gray-400">▼</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold mb-2 text-sm uppercase tracking-wider text-gray-500">Activity Status</label>
+                        <input type="text" id="activity" 
+                            class="w-full p-4 border border-gray-300 bg-gray-50 mono-font focus:border-black outline-none"
+                            placeholder="e.g. Blinking..." autocomplete="off">
+                    </div>
+
+                    <div class="p-4 bg-gray-100 border border-gray-200 border-dashed rounded text-center">
+                        <p class="text-sm text-gray-500 mb-2">Resume / CV (Optional)</p>
+                        <button onclick="fakeUpload()" class="text-xs bg-white border border-gray-400 px-3 py-1 hover:bg-gray-50">Upload File</button>
+                        <p id="file-status" class="text-xs text-red-500 mt-2 italic hidden">Error: File too heavy. Please just describe it verbally.</p>
+                    </div>
+
+                    <div class="pt-4 flex flex-col gap-3">
+                        <button onclick="autoFill()" class="w-full py-4 bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold border border-blue-300 mono-font transition-colors flex items-center justify-center gap-2">
+                            <span>✨</span> Auto-Fill (Recommended)
+                        </button>
+
+                        <button onclick="submitForm()" class="w-full py-4 bg-[#2C3E50] hover:bg-black text-white font-bold tracking-widest uppercase transition-all shadow-[5px_5px_0px_0px_rgba(0,0,0,0.2)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+                            Submit Application
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The "No Backend" Error Message -->
+                <div id="error-message" class="hidden text-center py-12">
+                    <div class="text-6xl mb-6">📉</div>
+                    <h2 class="text-2xl font-bold text-red-700 mb-4 brand-font">Submission Failed Successfully</h2>
+                    <p class="text-lg mb-8 text-gray-600 leading-relaxed">
+                        Congratulations, <span id="display-name" class="font-bold">User</span>. 
+                        Your application has been received by... absolutely no one.
+                    </p>
+                    <div class="bg-gray-900 text-green-400 p-6 font-mono text-sm text-left mx-auto max-w-sm rounded shadow-inner">
+                        <span class="opacity-50">root@idler-server:~$</span> ./save_data.sh<br>
+                        <span class="opacity-50">root@idler-server:~$</span> <span class="text-red-400">Error: Database connection refused.</span><br>
+                        <span class="opacity-50">root@idler-server:~$</span> <span class="text-yellow-400">Reason: Developer fell asleep.</span><br>
+                        <span class="opacity-50">root@idler-server:~$</span> echo "Welcome to the club."
+                    </div>
+                    <button onclick="location.reload()" class="mt-8 text-sm text-gray-400 underline hover:text-black">
+                        Start Over (Why would you?)
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2C3E50] text-[#F9F7F2] py-12 text-center pb-24">
+        <p class="font-bold text-2xl mb-4 brand-font italic">I.A.I.</p>
+        <p class="text-sm opacity-60 mb-8">© 2026 International Association of Idlers.<br>All rights reserved. Unauthorized duplication requires too much effort.</p>
+        <div class="flex justify-center gap-4 text-xs opacity-40">
+            <a href="#">Privacy Policy (We don't read yours either)</a>
+            <span>|</span>
+            <a href="#">Terms (Do whatever)</a>
+        </div>
+    </footer>
+
+    <!-- Floating Chat Widget -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Chat Popup -->
+        <div id="chat-popup" class="hidden absolute bottom-20 right-0 w-80 bg-white border border-gray-300 shadow-2xl rounded-lg overflow-hidden transform transition-all origin-bottom-right">
+            <div class="bg-[#2C3E50] text-white p-4 flex justify-between items-center">
+                <div class="font-bold">Customer Support</div>
+                <button onclick="toggleChat()" class="text-gray-300 hover:text-white">✕</button>
+            </div>
+            <div class="p-6 text-center bg-gray-50 h-64 flex flex-col justify-center items-center">
+                <div class="text-5xl mb-4">💤</div>
+                <h3 class="font-bold text-gray-800 mb-2">We are currently away.</h3>
+                <p class="text-sm text-gray-600 mb-6">Our support agents are taking a scheduled nap. Please try again in 3-4 business years.</p>
+                <div class="w-full bg-gray-200 h-8 rounded animate-pulse"></div>
+                <div class="w-2/3 bg-gray-200 h-8 rounded mt-2 animate-pulse"></div>
+            </div>
+        </div>
+
+        <!-- Chat Button -->
+        <button onclick="toggleChat()" class="group flex items-center justify-center w-14 h-14 bg-[#C5A059] rounded-full text-white shadow-lg hover:bg-[#b08d4e] transition-all transform hover:scale-110 active:scale-95">
+            <span class="text-2xl group-hover:hidden">💬</span>
+            <span class="text-xl hidden group-hover:block">💤</span>
+        </button>
+    </div>
+
+    <script>
+        // --- 1. Form Logic ---
+        const lazyData = {
+            names: ["Napolean Dynamite", "Sleepy Hollow", "Joe Mama", "Lazy Larry", "Pro Crastinator", "Hugh Mungus-Nap"],
+            activities: ["Breathing manually", "Waiting for WiFi", "Staring at ceiling", "Horizontal life management", "Conserving energy"],
+            ranks: ["Novice Napper", "Couch Commander", "Professional Time Waster", "Chair-man of the Bored"]
+        };
+
+        function autoFill() {
+            const nameInput = document.getElementById('name');
+            const rankInput = document.getElementById('rank');
+            const activityInput = document.getElementById('activity');
+            nameInput.placeholder = "Generating laziness...";
+            setTimeout(() => {
+                nameInput.value = lazyData.names[Math.floor(Math.random() * lazyData.names.length)];
+                rankInput.value = lazyData.ranks[Math.floor(Math.random() * lazyData.ranks.length)];
+                activityInput.value = lazyData.activities[Math.floor(Math.random() * lazyData.activities.length)];
+            }, 400);
+        }
+
+        function fakeUpload() {
+            document.getElementById('file-status').classList.remove("hidden");
+        }
+
+        function submitForm() {
+            const name = document.getElementById('name').value || "Anonymous Idler";
+            const form = document.getElementById('main-form');
+            form.style.opacity = '0';
+            form.style.transition = 'opacity 0.5s';
+            setTimeout(() => {
+                form.style.display = 'none';
+                document.getElementById('display-name').innerText = name;
+                const errorMsg = document.getElementById('error-message');
+                errorMsg.classList.remove('hidden');
+                errorMsg.classList.add('fade-in');
+            }, 500);
+        }
+
+        // --- 2. Excuse Generator Logic ---
+        const excuses = [
+            "I would, but I'm allergic to leaving my house.",
+            "I have a scheduled meeting with my couch.",
+            "My cat is sleeping on my lap and I legally cannot move.",
+            "I'm observing a personal holiday called 'Do Nothing Day'.",
+            "The stars aren't aligned for physical activity today.",
+            "I'm currently charging my social battery. It's at 1%.",
+            "I can't make it, I have to reorganize my imaginary friend's sock drawer.",
+            "I'm too busy waiting for my package to arrive... next week.",
+            "I have a lot on my plate (it's mostly crumbs)."
+        ];
+
+        function generateExcuse() {
+            const display = document.getElementById('excuse-display');
+            // Little fade effect
+            display.style.opacity = 0;
+            setTimeout(() => {
+                const randomExcuse = excuses[Math.floor(Math.random() * excuses.length)];
+                display.innerText = `"${randomExcuse}"`;
+                display.style.opacity = 1;
+            }, 200);
+        }
+
+        // --- 3. Chat Widget Logic ---
+        function toggleChat() {
+            const popup = document.getElementById('chat-popup');
+            if (popup.classList.contains('hidden')) {
+                popup.classList.remove('hidden');
+            } else {
+                popup.classList.add('hidden');
+            }
+        }
+
+        // --- 4. Vella Verification (Lazy Zone) Logic ---
+        const zone = document.getElementById('lazy-zone');
+        const progressBar = document.getElementById('progress-bar');
+        const zoneStatus = document.getElementById('zone-status');
+        let progress = 0;
+        let timer = null;
+        let isVerified = false;
+
+        zone.addEventListener('mouseenter', startTimer);
+        zone.addEventListener('mousemove', resetTimer); // Moving fails the test!
+        zone.addEventListener('mouseleave', stopTimer);
+
+        function startTimer() {
+            if (isVerified) return;
+            zoneStatus.innerText = "Hold still...";
+            zoneStatus.classList.remove("text-red-400");
+            
+            // Increment progress
+            timer = setInterval(() => {
+                progress += 2; // +2% every 100ms = 5 seconds total
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    verifySuccess();
+                }
+            }, 100);
+        }
+
+        function resetTimer() {
+            if (isVerified) return;
+            progress = 0;
+            progressBar.style.width = '0%';
+            zoneStatus.innerText = "You moved! Too energetic! Start over.";
+            zoneStatus.classList.add("text-red-400");
+        }
+
+        function stopTimer() {
+            if (isVerified) return;
+            clearInterval(timer);
+            progress = 0;
+            progressBar.style.width = '0%';
+            zoneStatus.innerText = "You left the lazy zone.";
+            zoneStatus.classList.remove("text-red-400");
+        }
+
+        function verifySuccess() {
+            clearInterval(timer);
+            isVerified = true;
+            zoneStatus.innerText = "✅ VERIFIED: You are truly lazy.";
+            zoneStatus.classList.remove("text-red-400");
+            zoneStatus.classList.add("text-green-400");
+            progressBar.classList.remove("bg-[#C5A059]");
+            progressBar.classList.add("bg-green-500");
+            
+            // Remove listeners so it stays verified
+            zone.removeEventListener('mousemove', resetTimer);
+            zone.removeEventListener('mouseleave', stopTimer);
+        }
+
+    </script>
+</body>
+</html>
